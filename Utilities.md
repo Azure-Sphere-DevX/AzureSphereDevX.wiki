@@ -1,0 +1,15 @@
+# Utilities
+
+## Functions
+
+```c
+bool dx_isDeviceAuthReady(void);
+bool dx_isNetworkConnected(const char* networkInterface);
+bool dx_isNetworkReady(void);
+bool dx_startThreadDetached(void* (daemon)(void*), void* arg, char* daemon_name);
+char* dx_getCurrentUtc(char* buffer, size_t bufferSize);
+int dx_stringEndsWith(const char* str, const char* suffix);
+int64_t dx_getNowMilliseconds(void);
+void Log_Debug_Time_Init(const char* buffer, size_t buffer_size);
+void Log_Debug_Time(char* fmt, ...);
+```
