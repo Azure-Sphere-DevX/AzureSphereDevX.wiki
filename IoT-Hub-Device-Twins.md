@@ -61,14 +61,14 @@ void dx_deviceTwinUnsubscribe(void);
 Device twin context structure.
 
 ```c
-struct _deviceTwinBinding {
+typedef struct _deviceTwinBinding {
 	const char* twinProperty;
 	void* twinState;
 	int twinVersion;
 	bool twinStateUpdated;
 	DX_DEVICE_TWIN_TYPE twinType;
 	void (*handler)(struct _deviceTwinBinding* deviceTwinBinding);
-};
+} DX_DEVICE_TWIN_BINDING;
 ```
 
 ----
