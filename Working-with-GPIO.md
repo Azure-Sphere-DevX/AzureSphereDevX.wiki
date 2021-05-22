@@ -49,7 +49,7 @@ void dx_gpioStateSet(DX_GPIO* gpio, bool state);
 GPIO context structure.
 
 ```c
-struct _dx_gpio
+typedef struct
 {
 	int fd;
 	int pin;
@@ -59,9 +59,7 @@ struct _dx_gpio
 	char* name;
 	DX_GPIO_DIRECTION direction;
 	bool opened;
-};
-
-typedef struct _dx_gpio DX_GPIO_BINDING;
+} DX_GPIO_BINDING;
 ```
 
 ---
