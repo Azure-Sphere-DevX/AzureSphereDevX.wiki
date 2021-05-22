@@ -49,13 +49,11 @@ typedef enum
 ```c
 bool dx_deviceTwinAckDesiredState(DX_DEVICE_TWIN_BINDING* deviceTwinBinding, void* state, DX_DEVICE_TWIN_RESPONSE_CODE statusCode);
 bool dx_deviceTwinReportState(DX_DEVICE_TWIN_BINDING* deviceTwinBinding, void* state);
-void dx_deviceTwinClose(DX_DEVICE_TWIN_BINDING* deviceTwinBinding);
-void dx_deviceTwinOpen(DX_DEVICE_TWIN_BINDING* deviceTwinBinding);
-void dx_deviceTwinSetClose(void);
-void dx_deviceTwinSetOpen(DX_DEVICE_TWIN_BINDING* deviceTwins[], size_t deviceTwinCount);
-void dx_deviceTwinsReportStatusCallback(int result, void* context);
-void dx_twinCallback(DEVICE_TWIN_UPDATE_STATE updateState, const unsigned char* payload, size_t payloadSize, void* userContextCallback);
+void dx__deviceTwinCallbackHandler(DEVICE_TWIN_UPDATE_STATE updateState, const unsigned char* payload, size_t payloadSize, void* userContextCallback);
+void dx_deviceTwinSubscribe(DX_DEVICE_TWIN_BINDING* deviceTwins[], size_t deviceTwinCount);
+void dx_deviceTwinUnsubscribe(void);
 ```
+
 ---
 
 ## Structures
