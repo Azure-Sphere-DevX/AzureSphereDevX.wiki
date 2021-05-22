@@ -60,6 +60,8 @@ struct _dx_gpio
 	DX_GPIO_DIRECTION direction;
 	bool opened;
 };
+
+typedef struct _dx_gpio DX_GPIO_BINDING;
 ```
 
 ---
