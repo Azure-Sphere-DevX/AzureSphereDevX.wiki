@@ -7,6 +7,7 @@
 1. [Working with Event Timers](/gloveboxes/AzureSphereDevX/wiki/Working-with-Event-Timers)
 1. [Intercore Messaging](https://github.com/gloveboxes/AzureSphereDevX/wiki/Intercore-Messaging)
 1. [Application termination](/gloveboxes/AzureSphereDevX/wiki/Application-Termination)
+1. [Deferring updates](/gloveboxes/AzureSphereDevX/wiki/Deferring-updates)
 1. [Utility functions](/gloveboxes/AzureSphereDevX/wiki/Utilities)
 1. [Tools and scripts](/gloveboxes/AzureSphereDevX/wiki/Tools)
 1. [Hardware Definitions](https://github.com/gloveboxes/AzureSphereDevX/wiki/Hardware-Definitions)
