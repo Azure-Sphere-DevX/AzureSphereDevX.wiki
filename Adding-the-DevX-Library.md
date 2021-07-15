@@ -13,7 +13,7 @@ git submodule add https://github.com/gloveboxes/AzureSphereDevX.git
 #### Add the library sub directory
 
 ```text
-add_subdirectory("Azure-Sphere-DevX" out)
+add_subdirectory("AzureSphereDevX" out)
 ```
 
 #### Add *azure_sphere_devx* to the link libraries
