@@ -14,7 +14,7 @@ The DevX library focuses on:
 1. GPIO: Simplifies access to GPIO.
 
 
-![[Click to play youtube introduction to DevX](https://youtu.be/rfXwEa-gMG8)](media/youtube_cover.png)
+[![Click to play youtube introduction to Azure Sphere DevX](media/youtube_cover.png)](https://youtu.be/rfXwEa-gMG8)
 
 
 To learn more about Azure Sphere and Azure RTOS check out [Combining Azure Sphere IoT security with Azure RTOS real-time capabilities](https://techcommunity.microsoft.com/t5/internet-of-things/combining-azure-sphere-iot-security-with-azure-rtos-real-time/ba-p/1992869) article.
