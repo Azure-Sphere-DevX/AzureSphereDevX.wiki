@@ -56,3 +56,4 @@ You must [set up Azure IoT Central to work with Azure Sphere](https://docs.micro
       `"DeviceAuthentication": "<GUID>"`
 
 1. Save the updated application manifest.
+
