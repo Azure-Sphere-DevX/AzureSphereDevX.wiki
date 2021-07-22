@@ -21,12 +21,10 @@
 ## Functions
 
 ```c
-bool dx_azureIsConnected(void);
-bool dx_azureMsgSend(const char* msg);
-bool dx_azureMsgSendWithProperties(const char* msg, DX_MESSAGE_PROPERTY** messageProperties, size_t messagePropertyCount, DX_MESSAGE_CONTENT_PROPERTIES* messageContentProperties);
-IOTHUB_DEVICE_CLIENT_LL_HANDLE dx_azureClientHandleGet(void);
-void dx_azureConnectionStringSet(const char* connectionString); // Note, do not use Connection Strings for Production - this is here for lab workaround
-void dx_azureInitialize(DX_USER_CONFIG* dx_config, const char* networkInterface, const char* plugAndPlayModelId);
+bool dx_isAzureConnected(void);
+bool dx_azurePublish(const void* message, size_t messageLength, DX_MESSAGE_PROPERTY** messageProperties, size_t messagePropertyCount, DX_MESSAGE_CONTENT_PROPERTIES* messageContentProperties);
+DX_MESSAGE_CONTENT_PROPERTIES* messageContentProperties);
+void dx_azureConnect(DX_USER_CONFIG* userConfig, const char* networkInterface, const char* plugAndPlayModelId);
 void dx_azureToDeviceStop(void);
 ```
 
@@ -89,34 +87,52 @@ static DX_MESSAGE_CONTENT_PROPERTIES telemetryContentProperties = {
 };
 ```
 
+### Open connetion to Azure IoT Hub or IoT Central
+
+```c
+dx_azureConnect(&dx_config, NETWORK_INTERFACE, IOT_PLUG_AND_PLAY_MODEL_ID);
+```
+
 ### Send message with no properties
 
 ```c
-if (snprintf(msgBuffer, sizeof(msgBuffer), msgTemplate, 30.0, 60.0, 1010.0) > 0) {
-	dx_azureMsgSend(msgBuffer);
+bool serialization_result = dx_jsonSerialize(msgBuffer, sizeof(msgBuffer), 4, 
+	DX_JSON_INT, "MsgId", msgId++,
+	DX_JSON_DOUBLE, "Temperature", temperature, 
+	DX_JSON_DOUBLE, "Humidity", humidity,
+	DX_JSON_DOUBLE, "Pressure", pressure);
+
+if (serialization_result) {
+
+	Log_Debug("%s\n", msgBuffer);
+
+	dx_azurePublish(msgBuffer, strlen(msgBuffer), NULL, 0, NULL);
+
+} else {
+	Log_Debug("JSON Serialization failed: Buffer too small\n");
 }
 ```
 
 ### Send message with properties
 
 ```c
-if (snprintf(msgBuffer, sizeof(msgBuffer), msgTemplate, 30.0, 60.0, 1010.0) > 0) {
-	dx_azureMsgSendWithProperties(msgBuffer, telemetryMessageProperties, NELEMS(telemetryMessageProperties), &telemetryContentProperties);
+bool serialization_result = dx_jsonSerialize(msgBuffer, sizeof(msgBuffer), 4, 
+		DX_JSON_INT, "MsgId", msgId++,
+		DX_JSON_DOUBLE, "Temperature", temperature, 
+		DX_JSON_DOUBLE, "Humidity", humidity,
+		DX_JSON_DOUBLE, "Pressure", pressure);
+
+if (serialization_result) {
+
+	Log_Debug("%s\n", msgBuffer);
+
+	dx_azurePublish(msgBuffer, strlen(msgBuffer), messageProperties, NELEMS(messageProperties), &contentProperties);
+
+} else {
+	Log_Debug("JSON Serialization failed: Buffer too small\n");
 }
 ```
 
-or content properties with no message properties.
+## Working Example
 
-```c
-if (snprintf(msgBuffer, sizeof(msgBuffer), msgTemplate, 30.0, 60.0, 1010.0) > 0) {
-	dx_azureMsgSendWithProperties(msgBuffer, NULL, 0, &telemetryContentProperties);
-}
-```
-
-or message properties with no content properties.
-
-```c
-if (snprintf(msgBuffer, sizeof(msgBuffer), msgTemplate, 30.0, 60.0, 1010.0) > 0) {
-	dx_azureMsgSendWithProperties(msgBuffer, telemetryMessageProperties, NELEMS(telemetryMessageProperties), NULL);
-}
-```
+[Send Message Example](https://github.com/gloveboxes/AzureSphereDevX/tree/master/examples/send_message)

@@ -49,7 +49,6 @@ typedef enum
 ```c
 bool dx_deviceTwinAckDesiredState(DX_DEVICE_TWIN_BINDING* deviceTwinBinding, void* state, DX_DEVICE_TWIN_RESPONSE_CODE statusCode);
 bool dx_deviceTwinReportState(DX_DEVICE_TWIN_BINDING* deviceTwinBinding, void* state);
-void dx__deviceTwinCallbackHandler(DEVICE_TWIN_UPDATE_STATE updateState, const unsigned char* payload, size_t payloadSize, void* userContextCallback);
 void dx_deviceTwinSubscribe(DX_DEVICE_TWIN_BINDING* deviceTwins[], size_t deviceTwinCount);
 void dx_deviceTwinUnsubscribe(void);
 ```
@@ -180,7 +179,7 @@ DX_DEVICE_TWIN_BINDING* deviceTwinBindingSet[] = { &dt_desiredTemperature, &dt_r
 The device twin binding set is initialized in the **InitPeripheralsAndHandlers** function in **main.c**.
 
 ```c
-dx_deviceTwinSetOpen(deviceTwinBindingSet, NELEMS(deviceTwinBindingSet));
+dx_deviceTwinSubscribe(device_twin_bindings, NELEMS(device_twin_bindings));
 ```
 
 #### Closing the device twin binding set
@@ -188,5 +187,9 @@ dx_deviceTwinSetOpen(deviceTwinBindingSet, NELEMS(deviceTwinBindingSet));
 The device twin bindings set is closed in the **ClosePeripheralsAndHandlers** function in **main.c**.
 
 ```c
-dx_deviceTwinSetClose();
+dx_deviceTwinUnsubscribe();
 ```
+
+## Working Example
+
+[Direct methods example](https://github.com/gloveboxes/AzureSphereDevX/tree/master/examples/direct_methods)

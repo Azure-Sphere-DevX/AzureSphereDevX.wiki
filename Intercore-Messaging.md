@@ -70,3 +70,7 @@ static void intercore_environment_receive_msg_handler(void* data_block, ssize_t 
 	}
 }
 ```
+
+## Working Example
+
+[Intercore messaging](https://github.com/gloveboxes/AzureSphereDevX/tree/master/examples/intercore_example)
